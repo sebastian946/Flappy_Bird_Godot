@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://c0fg7488fdxwq"]
+
+[ext_resource type="FontFile" uid="uid://due6jbyye53ld" path="res://Assets/Fonts/font_score.ttf" id="1_ko8ng"]
+
+[resource]
+font = ExtResource("1_ko8ng")
+font_size = 32
+font_color = Color(0.94509804, 0.8, 0.21176471, 1)
+outline_size = 16
+outline_color = Color(0.25694978, 0.24212083, 0.117189325, 1)

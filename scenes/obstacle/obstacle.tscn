@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://b8dso5ckhe82b"]
+
+[ext_resource type="Texture2D" uid="uid://cqejf74ebsjqx" path="res://Assets/Sprites/rockSnowDown.png" id="1_1ys07"]
+[ext_resource type="Script" uid="uid://y61hufyrac6r" path="res://scenes/obstacle/obstacle.gd" id="1_osovj"]
+[ext_resource type="Texture2D" uid="uid://dtfi2ha7ihubr" path="res://Assets/Sprites/rockSnow.png" id="2_osovj"]
+[ext_resource type="AudioStream" uid="uid://btxwdnahv1gc" path="res://Assets/Audio/sfx_hit.wav" id="4_ckc2h"]
+[ext_resource type="AudioStream" uid="uid://c6ebci6361y4v" path="res://Assets/Audio/sfx_point.wav" id="5_8qciu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osovj"]
+size = Vector2(27.5, 137.75)
+
+[node name="Obstacle" type="Node2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_osovj")
+
+[node name="TopArea" type="Area2D" parent="."]
+position = Vector2(0, -250)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopArea"]
+texture = ExtResource("1_1ys07")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TopArea"]
+polygon = PackedVector2Array(-53, -119, 53, -119, 46, -60, 40, -55, 32, 16, 27, 16, 15, 119, 8, 119, -16, -4, -26, -11)
+
+[node name="BottomArea" type="Area2D" parent="."]
+position = Vector2(0, 80)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomArea"]
+texture = ExtResource("2_osovj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BottomArea"]
+polygon = PackedVector2Array(-53, 118, 53, 118, 46, 58, 40, 53, 32, -16, 27, -18, 16, -119, 9, -119, -17, 4, -25, 11)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(81.5, -99)
+rect = Rect2(-10, -70, 20, 116.5)
+
+[node name="ScoreArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea"]
+position = Vector2(49.25, -96.125)
+shape = SubResource("RectangleShape2D_osovj")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ckc2h")
+bus = &"SFX"
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_8qciu")
+bus = &"SFX"
+
+[connection signal="body_entered" from="TopArea" to="." method="_on_area_body_entered"]
+[connection signal="body_entered" from="BottomArea" to="." method="_on_area_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
